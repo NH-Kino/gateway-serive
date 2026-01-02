@@ -1,7 +1,19 @@
-import { Controller } from '@nestjs/common';
-import { AuthService } from './auth.service';
+import { Body, Controller, HttpCode, HttpStatus, Post } from '@nestjs/common'
+import { ApiOperation } from '@nestjs/swagger'
+
+import { SendOtpRequest } from './dto'
 
 @Controller('auth')
 export class AuthController {
-  constructor(private readonly authService: AuthService) {}
+	@ApiOperation({
+		summary: 'Проверка otp кода',
+		description: 'Проверяет получаемые данные пользователя на телефон или email'
+	})
+	@Post('otp/send')
+	@HttpCode(HttpStatus.OK)
+	public async sendOtp(@Body() dto: SendOtpRequest) {
+		return {
+			ok: true
+		}
+	}
 }

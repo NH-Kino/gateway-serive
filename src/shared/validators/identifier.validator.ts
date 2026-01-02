@@ -1,0 +1,35 @@
+import {
+	ValidationArguments,
+	ValidatorConstraint,
+	type ValidatorConstraintInterface
+} from 'class-validator'
+import { SendOtpRequest } from 'src/modules/auth/dto'
+
+@ValidatorConstraint({
+	name: 'IdentifierValidator',
+	async: false
+})
+export class IdentifierValidator implements ValidatorConstraintInterface {
+	public validate(value: string, args: ValidationArguments): boolean {
+		const object = args.object as SendOtpRequest
+
+		if (object.type === 'email') {
+			return (
+				typeof value === 'string' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value)
+			)
+		} else if (object.type === 'phone') {
+			return typeof value === 'string' && /^\+?\d{10,15}$/.test(value)
+		}
+
+		return false
+	}
+
+	public defaultMessage(args: ValidationArguments): string {
+		const object = args.object as SendOtpRequest
+
+		if (object.type === 'email') return 'Вы указали не верный email'
+		if (object.type === 'phone') return 'Вы указали не верный номер телефона'
+
+		return 'Неверный тип'
+	}
+}
