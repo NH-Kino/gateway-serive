@@ -1,7 +1,7 @@
 {
 	"name": "gateway-service",
 	"version": "0.0.1",
-	"description": "",
+	"description": "Это основной микросервис во всей структуре NH-Kino",
 	"author": "",
 	"private": true,
 	"license": "UNLICENSED",
